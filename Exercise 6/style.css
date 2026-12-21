@@ -1,0 +1,53 @@
+/* ==========================================
+   COLOR PALETTE (5 Colors):
+   1. Text/Dark: #1a202c
+   2. Accent Blue: #2b6cb0
+   3. Background Light: #F5F5DC (Beige)
+   4. Card/Border Gray: #e2e8f0
+   5. Highlight Gold: #d69e2e
+   ========================================== */
+
+/* 1. ELEMENT SELECTORS (2 required) */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F5DC;
+    color: #1a202c;
+    margin: 30px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* 2. CLASS SELECTOR (1 required) */
+.highlight {
+    background-color: #ffff00;
+    color: #000000;
+    padding: 2px 4px;
+}
+
+/* 3. ID SELECTOR (1 required) */
+#main-title {
+    color: #2b6cb0;
+    font-size: 32px;
+}
+
+/* 4. GROUP SELECTOR (1 required) */
+h1, h2 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 8px;
+}
+
+/* 5. DESCENDANT SELECTOR (1 required) */
+#about p {
+    padding: 10px;
+    border-left: 4px solid #2b6cb0;
+    margin-bottom: 10px;
+}
+
+/* 6. PSEUDO-CLASS SELECTOR (1 required) */
+a:hover {
+    color: #d69e2e;
+    text-decoration: underline;
+}

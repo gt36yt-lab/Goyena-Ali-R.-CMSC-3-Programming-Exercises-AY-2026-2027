@@ -1,0 +1,385 @@
+/* ==========================================
+   COLOR PALETTE (5 Core Colors):
+   1. Text/Dark: #1a202c
+   2. Accent Blue: #2b6cb0
+   3. Background Light: #f7fafc
+   4. Card/Border Gray: #e2e8f0
+   5. Highlight Gold: #d69e2e
+   ========================================== */
+
+/* ------------------------------------------
+   1. GLOBAL & RESET
+   ------------------------------------------ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: all 0.25s ease-in-out;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7fafc;
+    color: #1a202c;
+    line-height: 1.6;
+    padding: 40px 20px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------
+   2. PSEUDO-ELEMENTS
+   ------------------------------------------ */
+/* Custom highlight selection */
+::selection {
+    background-color: #2b6cb0;
+    color: #ffffff;
+}
+
+/* Styled opening drop-cap on bio paragraph */
+.bio-intro::first-letter {
+    font-size: 38px;
+    font-weight: bold;
+    color: #2b6cb0;
+    float: left;
+    line-height: 1;
+    margin-right: 8px;
+    font-family: Georgia, serif;
+}
+
+/* Styled opening lead first-line */
+.lead-line::first-line {
+    font-weight: bold;
+    color: #2d3748;
+}
+
+/* Input placeholder styling */
+input::placeholder, textarea::placeholder {
+    color: #a0aec0;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* Decorative section accent before h2 */
+h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 18px;
+    background-color: #2b6cb0;
+    margin-right: 10px;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+/* External link indicator icon */
+a[href^="https"]::after {
+    content: " ↗";
+    font-size: 11px;
+    vertical-align: super;
+}
+
+/* ------------------------------------------
+   3. HEADER & NAVIGATION
+   ------------------------------------------ */
+header {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: #4a5568;
+    font-size: 16px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: #edf2f7;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    color: #2b6cb0;
+    border: 1px solid transparent;
+}
+
+/* ------------------------------------------
+   4. LINK PSEUDO-CLASSES
+   ------------------------------------------ */
+a:link {
+    color: #2b6cb0;
+}
+
+a:visited {
+    color: #4c51bf;
+}
+
+a:hover {
+    color: #d69e2e;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: #2b6cb0;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(43, 108, 176, 0.25);
+}
+
+a:active {
+    color: #c53030;
+    transform: translateY(0);
+}
+
+/* ------------------------------------------
+   5. SECTIONS & LOCATION PSEUDO-CLASS (:target)
+   ------------------------------------------ */
+section {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 20px;
+    color: #1a202c;
+    margin-bottom: 12px;
+}
+
+/* Location pseudo-class highlights clicked section */
+section:target {
+    border-color: #d69e2e;
+    background-color: #fffdf5;
+    box-shadow: 0 0 0 3px rgba(214, 158, 46, 0.25);
+    transform: scale(1.01);
+}
+
+/* ------------------------------------------
+   6. ATTRIBUTE SELECTORS & INTERACTIVE ELEMENTS
+   ------------------------------------------ */
+/* External link attribute styling */
+a[href^="https"] {
+    font-weight: 600;
+    color: #2b6cb0;
+}
+
+/* PDF document attribute selector */
+a[href$=".pdf"] {
+    display: inline-flex;
+    align-items: center;
+    background-color: #2b6cb0;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+a[href$=".pdf"]:hover {
+    background-color: #2c5282;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.3);
+}
+
+/* Download link attribute */
+a[download] {
+    border-left: 3px solid #d69e2e;
+}
+
+/* ------------------------------------------
+   7. FORM & INPUT PSEUDO-CLASSES
+   ------------------------------------------ */
+.contact-form {
+    display: grid;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e0;
+    font-size: 15px;
+    background-color: #f8fafc;
+    outline: none;
+}
+
+/* Input Focus Pseudo-class */
+input:focus,
+textarea:focus {
+    border-color: #2b6cb0;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.2);
+}
+
+/* Input Required Pseudo-class */
+input:required,
+textarea:required {
+    border-left: 4px solid #d69e2e;
+}
+
+/* Input Valid / Invalid Pseudo-classes */
+input:not(:placeholder-shown):valid {
+    border-color: #38a169;
+}
+
+input:not(:placeholder-shown):invalid {
+    border-color: #e53e3e;
+    background-color: #fff5f5;
+}
+
+/* Radio buttons & checked pseudo-class */
+.radio-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 6px 0;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+input[type="radio"] {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+input:checked {
+    accent-color: #2b6cb0;
+}
+
+/* ------------------------------------------
+   8. BUTTON PSEUDO-CLASSES
+   ------------------------------------------ */
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    background-color: #2b6cb0;
+    color: #ffffff;
+}
+
+button:hover {
+    background-color: #2c5282;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+button:focus {
+    outline: 2px solid #2b6cb0;
+    outline-offset: 2px;
+}
+
+button:active {
+    transform: translateY(1px);
+    background-color: #1a365d;
+}
+
+button:disabled {
+    background-color: #e2e8f0;
+    color: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ------------------------------------------
+   9. TAGS & HIGHLIGHTS
+   ------------------------------------------ */
+mark {
+    background-color: #feebc8;
+    color: #744210;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.highlight {
+    background-color: #ffff00;
+    color: #000000;
+    padding: 2px 4px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.tag {
+    background-color: #edf2f7;
+    color: #2b6cb0;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tag:hover {
+    background-color: #2b6cb0;
+    color: #ffffff;
+    cursor: default;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+    color: #718096;
+}
