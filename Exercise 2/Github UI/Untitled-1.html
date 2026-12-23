@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Dashboard Redesign</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Top Navigation Bar with Explicit Text Labels -->
+  <header class="navbar">
+    <div class="nav-left">
+      <span class="logo">🐙 GitHub</span>
+      <input type="text" placeholder="Type / to search..." class="search-input">
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn">+ Create</button>
+      <button class="nav-btn">Pull Requests</button>
+      <button class="nav-btn">Issues</button>
+      <div class="user-avatar">gt</div>
+    </div>
+  </header>
+
+  <!-- 2. Main Container (Simplified 2-Column Grid) -->
+  <main class="dashboard-container">
+    
+    <!-- Left Sidebar: Clean Repositories View -->
+    <aside class="sidebar-left">
+      <div class="sidebar-header">
+        <strong>Top Repositories</strong>
+        <button class="btn-green">New Repository</button>
+      </div>
+      <input type="text" placeholder="Find a repository..." class="repo-search">
+      
+      <ul class="repo-list">
+        <li>gt36yt-lab / AGDM-Website</li>
+        <li>gt36yt-lab / Tuberculens</li>
+        <li>gt36yt-lab / TranspaRelief</li>
+        <li>gt36yt-lab / TuklasGuide</li>
+        <li>gt36yt-lab / Login-Game</li>
+        <li>gt36yt-lab / SSED</li>
+      </ul>
+    </aside>
+
+    <!-- Main Feed: Ad Banner and Right Sidebar Removed -->
+    <section class="main-feed">
+      <div class="prompt-box">
+        <input type="text" placeholder="Ask anything or type @ to add context...">
+        <div class="prompt-actions">
+          <button>Ask</button>
+          <button>Debug</button>
+          <button>Create issue</button>
+          <button>Pull requests</button>
+        </div>
+      </div>
+
+      <div class="feed-header">
+        <h3>Activity Feed</h3>
+        <button class="filter-btn">Filter</button>
+      </div>
+
+      <article class="feed-card">
+        <div class="user-info">
+          <strong>ArJSarmiento</strong> contributed to <span>DurianPy-Davao-Python-User-Group/TechTix</span>
+          <p class="time-stamp">1 hour ago</p>
+        </div>
+        <p class="commit-title">feat: enable CloudWatch RUM session replay, sampled per environment #128</p>
+        <span class="badge-merged">Merged</span>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-raised: #1c2128;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --text: #c9d1d9;
+      --text-bright: #f0f6fc;
+      --muted: #8b949e;
+      --green: #238636;
+      --green-hover: #2ea043;
+      --blue: #58a6ff;
+      --shadow: 0 8px 24px rgba(1, 4, 9, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+      padding: 12px 32px;
+      background: rgba(22, 27, 34, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left,
+    .nav-right,
+    .nav-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-left {
+      flex: 1;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .github-mark {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      fill: var(--text-bright);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: min(360px, 100%);
+    }
+
+    .search-wrap::before,
+    .repo-search-wrap::before {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      transform: translateY(-50%);
+      content: "⌕";
+      pointer-events: none;
+    }
+
+    .search-input,
+    .repo-search,
+    .prompt-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      color: var(--text-bright);
+      background: var(--bg);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .search-input {
+      height: 36px;
+      padding: 0 14px 0 36px;
+    }
+
+    .search-input:focus,
+    .repo-search:focus,
+    .prompt-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.25);
+    }
+
+    .nav-right {
+      gap: 8px;
+    }
+
+    .nav-btn,
+    .filter-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .nav-btn {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .nav-btn:hover,
+    .filter-btn:hover {
+      color: var(--text-bright);
+      background: var(--surface-raised);
+      border-color: #8b949e;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-left: 8px;
+      border: 1px solid #6e7681;
+      border-radius: 50%;
+      color: var(--text-bright);
+      background: linear-gradient(135deg, #8957e5, #1f6feb);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 760px);
+      gap: 48px;
+      width: min(1120px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+
+    .sidebar {
+      min-width: 0;
+    }
+
+    .sidebar-header,
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .sidebar-title,
+    .feed-title {
+      margin: 0;
+      color: var(--text-bright);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .new-repository {
+      border: 1px solid rgba(240, 246, 252, 0.1);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: #fff;
+      background: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .new-repository:hover {
+      background: var(--green-hover);
+    }
+
+    .repo-search-wrap {
+      position: relative;
+      margin: 20px 0 18px;
+    }
+
+    .repo-search {
+      height: 36px;
+      padding: 0 12px 0 34px;
+      font-size: 13px;
+    }
+
+    .repo-list {
+      display: grid;
+      gap: 2px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .repo-list a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .repo-list a:hover {
+      color: var(--text-bright);
+      background: var(--surface);
+    }
+
+    .repo-list a strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text-bright);
+      font-weight: 500;
+    }
+
+    .repo-list a span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .main-column {
+      min-width: 0;
+    }
+
+    .prompt-box {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .prompt-input {
+      display: block;
+      min-height: 76px;
+      padding: 12px;
+      resize: vertical;
+      font-size: 14px;
+    }
+
+    .prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .prompt-actions button {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+    }
+
+    .prompt-actions button:first-child {
+      border-color: var(--green);
+      color: var(--text-bright);
+      background: var(--green);
+    }
+
+    .prompt-actions button:hover {
+      color: var(--text-bright);
+      border-color: #8b949e;
+    }
+
+    .feed-header {
+      margin: 42px 0 16px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .feed-card {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mini-avatar {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #fff;
+      background: #b65fcf;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .activity-meta strong,
+    .activity-meta a {
+      color: var(--text-bright);
+    }
+
+    .activity-meta a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .time-stamp {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .commit-title {
+      margin: 22px 0 16px 38px;
+      color: var(--text-bright);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      margin-left: 38px;
+      padding: 3px 9px;
+      border: 1px solid rgba(46, 160, 67, 0.45);
+      border-radius: 999px;
+      color: #56d364;
+      background: rgba(35, 134, 54, 0.15);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 20px;
+      }
+
+      .nav-left,
+      .nav-right,
+      .search-wrap {
+        width: 100%;
+      }
+
+      .nav-left {
+        gap: 14px;
+      }
+
+      .nav-right {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        width: min(100% - 40px, 640px);
+        padding: 32px 0 52px;
+      }
+
+      .sidebar {
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--border-muted);
+      }
+
+      .repo-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 460px) {
+      .nav-btn {
+        flex: 1 1 auto;
+      }
+
+      .avatar {
+        margin-left: 0;
+      }
+
+      .repo-list {
+        grid-template-columns: 1fr;
+      }
+
+      .commit-title,
+      .status-badge {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <svg class="github-mark" viewBox="0 0 16 16" aria-label="GitHub" role="img">
+        <path d="M8 0C3.58 0 0 3.64 0 8.13c0 3.59 2.29 6.64 5.47 7.71.4.08.55-.18.55-.39 0-.19-.01-.7-.01-1.38-2.23.49-2.7-1.1-2.7-1.1-.36-.94-.89-1.19-.89-1.19-.73-.51.06-.5.06-.5.81.06 1.24.85 1.24.85.72 1.26 1.88.9 2.34.69.07-.53.28-.9.51-1.11-1.78-.21-3.65-.91-3.65-4.03 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.43 7.43 0 0 1 8 4.03c.68 0 1.36.1 2 .29 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.13-1.87 3.82-3.65 4.03.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.47.55.39A8.13 8.13 0 0 0 16 8.13C16 3.64 12.42 0 8 0Z"></path>
+      </svg>
+      <label class="search-wrap">
+        <input class="search-input" type="search" placeholder="Search or jump to..." aria-label="Search or jump to">
+      </label>
+    </div>
+    <nav class="nav-right" aria-label="Primary navigation">
+      <button class="nav-btn" type="button">+ Create</button>
+      <button class="nav-btn" type="button">Pull Requests</button>
+      <button class="nav-btn" type="button">Issues</button>
+      <div class="avatar" aria-label="Signed in as gt36yt-lab">GT</div>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar" aria-labelledby="repositories-title">
+      <div class="sidebar-header">
+        <h1 class="sidebar-title" id="repositories-title">Top Repositories</h1>
+        <button class="new-repository" type="button">New Repository</button>
+      </div>
+      <label class="repo-search-wrap">
+        <input class="repo-search" type="search" placeholder="Find a repository..." aria-label="Find a repository">
+      </label>
+      <ul class="repo-list">
+        <li><a href="#"><strong>AGDM-Website</strong><span>gt36yt-lab</span></a></li>
+        <li><a href="#"><strong>Tuberculens</strong><span>gt36yt-lab</span></a></li>
+        <li><a href="#"><strong>TranspaRelief</strong><span>gt36yt-lab</span></a></li>
+        <li><a href="#"><strong>TuklasGuide</strong><span>gt36yt-lab</span></a></li>
+        <li><a href="#"><strong>Login-Game</strong><span>gt36yt-lab</span></a></li>
+        <li><a href="#"><strong>SSED</strong><span>gt36yt-lab</span></a></li>
+      </ul>
+    </aside>
+
+    <section class="main-column" aria-labelledby="activity-title">
+      <div class="prompt-box">
+        <textarea class="prompt-input" placeholder="Ask anything or type @ to add context..." aria-label="Ask anything or type at to add context"></textarea>
+        <div class="prompt-actions">
+          <button type="button">Ask</button>
+          <button type="button">Debug</button>
+          <button type="button">Create issue</button>
+          <button type="button">Pull requests</button>
+        </div>
+      </div>
+
+      <div class="feed-header">
+        <h2 class="feed-title" id="activity-title">Activity Feed</h2>
+        <button class="filter-btn" type="button">Filter</button>
+      </div>
+
+      <article class="feed-card">
+        <div class="activity-meta">
+          <div class="mini-avatar" aria-hidden="true">AS</div>
+          <div>
+            <strong>ArJSarmiento</strong> contributed to <a href="#">TechTix</a>
+            <p class="time-stamp">1 hour ago</p>
+          </div>
+        </div>
+        <p class="commit-title">feat: enable CloudWatch RUM session replay, sampled per environment #128</p>
+        <span class="status-badge">Merged</span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
